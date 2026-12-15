@@ -6,22 +6,19 @@ image:
   # Each service needs its own required tag, never latest, so one service can
   # be released without rolling the others.
   tags:
-    gateway: ""
+    gateway: "449dd8f3fc46668f456e9987adbd50496bf73464"
     wallet: ""
-    auth: ""
+    auth: "449dd8f3fc46668f456e9987adbd50496bf73464"
     transfer: ""
     notification: ""
     webhook: ""
-
 # Every service's environment. A service's own env wins.
 env:
   APP_ENV: production
   LOG_FORMAT: json
-
 # How long a stopping pod keeps serving after its readiness fails: enough for
 # every node to stop sending it new requests.
 drainDelay: 5s
-
 # Each service: its ports, by name, and the one its probes are on, its
 # Secrets, mounted as files under /run/secrets, and its database's Secret.
 services:
@@ -43,7 +40,6 @@ services:
     resources:
       requests: {cpu: 25m, memory: 32Mi}
       limits: {memory: 256Mi}
-
   wallet:
     replicas: 2
     autoscaling: {min: 2, max: 4, cpu: 70}
@@ -58,7 +54,6 @@ services:
     resources:
       requests: {cpu: 50m, memory: 32Mi}
       limits: {memory: 256Mi}
-
   auth:
     replicas: 2
     ports: {http: 8082, internal: 9082}
@@ -70,7 +65,6 @@ services:
     resources:
       requests: {cpu: 50m, memory: 128Mi}
       limits: {memory: 256Mi}
-
   transfer:
     replicas: 2
     ports: {http: 8083, internal: 9083}
@@ -85,7 +79,6 @@ services:
     resources:
       requests: {cpu: 50m, memory: 32Mi}
       limits: {memory: 256Mi}
-
   notification:
     replicas: 2
     ports: {http: 8084}
@@ -99,7 +92,6 @@ services:
     resources:
       requests: {cpu: 25m, memory: 32Mi}
       limits: {memory: 256Mi}
-
   webhook:
     replicas: 2
     ports: {http: 8085}
